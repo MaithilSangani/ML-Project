@@ -20,7 +20,7 @@ def main():
     # Check if models exist
     models_dir = Path("models")
     if not models_dir.exists() or not any(models_dir.glob("*.joblib")):
-        print("\n⚠️  No trained models found!")
+        print("\n  No trained models found!")
         print("Run 'python setup_models.py' first to train models.")
         print("\nRunning in demo mode...\n")
     

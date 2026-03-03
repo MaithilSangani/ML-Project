@@ -2,47 +2,47 @@
    Insurance Fraud Detection — Client-side Logic
    ====================================================== */
 
-const API_BASE = "http://localhost:8000/api";
+const API_BASE = "https://backend-chi-jade.vercel.app/api";
 
 // --- DOM Refs ---
-const form            = document.getElementById("fraudForm");
-const submitBtn       = document.getElementById("submitBtn");
-const fillSampleBtn   = document.getElementById("fillSampleBtn");
-const clearFormBtn    = document.getElementById("clearFormBtn");
-const loadingOverlay  = document.getElementById("loadingOverlay");
-const resultCard      = document.getElementById("resultCard");
-const resultHeader    = document.getElementById("resultHeader");
-const resultIcon      = document.getElementById("resultIcon");
-const resultTitle     = document.getElementById("resultTitle");
-const resultSubtitle  = document.getElementById("resultSubtitle");
-const confidenceBar   = document.getElementById("confidenceBar");
+const form = document.getElementById("fraudForm");
+const submitBtn = document.getElementById("submitBtn");
+const fillSampleBtn = document.getElementById("fillSampleBtn");
+const clearFormBtn = document.getElementById("clearFormBtn");
+const loadingOverlay = document.getElementById("loadingOverlay");
+const resultCard = document.getElementById("resultCard");
+const resultHeader = document.getElementById("resultHeader");
+const resultIcon = document.getElementById("resultIcon");
+const resultTitle = document.getElementById("resultTitle");
+const resultSubtitle = document.getElementById("resultSubtitle");
+const confidenceBar = document.getElementById("confidenceBar");
 const confidenceValue = document.getElementById("confidenceValue");
-const detailModel     = document.getElementById("detailModel");
+const detailModel = document.getElementById("detailModel");
 const detailFraudProb = document.getElementById("detailFraudProb");
-const detailNotFraud  = document.getElementById("detailNotFraudProb");
-const detailTime      = document.getElementById("detailTime");
-const errorCard       = document.getElementById("errorCard");
-const errorMessage    = document.getElementById("errorMessage");
+const detailNotFraud = document.getElementById("detailNotFraudProb");
+const detailTime = document.getElementById("detailTime");
+const errorCard = document.getElementById("errorCard");
+const errorMessage = document.getElementById("errorMessage");
 
 // --- Sample Data ---
 const SAMPLE_DATA = {
-    age_of_driver:      35,
-    safety_rating:      75,
-    annual_income:      55000,
-    high_education:     1,
-    address_change:     0,
+    age_of_driver: 35,
+    safety_rating: 75,
+    annual_income: 55000,
+    high_education: 1,
+    address_change: 0,
     past_num_of_claims: 1,
-    witness_present:    1,
-    liab_prct:          50,
-    police_report:      1,
-    age_of_vehicle:     5,
-    vehicle_price:      28000,
-    total_claim:        15000,
-    injury_claim:       3000,
-    policy_deductible:  1000,
-    annual_premium:     1200,
-    days_open:          8,
-    form_defects:       2,
+    witness_present: 1,
+    liab_prct: 50,
+    police_report: 1,
+    age_of_vehicle: 5,
+    vehicle_price: 28000,
+    total_claim: 15000,
+    injury_claim: 3000,
+    policy_deductible: 1000,
+    annual_premium: 1200,
+    days_open: 8,
+    form_defects: 2,
 };
 
 // All number input field names
@@ -68,12 +68,12 @@ function initParticles() {
         const p = document.createElement("div");
         p.className = "particle";
         const size = Math.random() * 4 + 2;
-        p.style.width  = size + "px";
+        p.style.width = size + "px";
         p.style.height = size + "px";
-        p.style.left   = Math.random() * 100 + "%";
+        p.style.left = Math.random() * 100 + "%";
         p.style.bottom = "-10px";
         p.style.animationDuration = (Math.random() * 15 + 10) + "s";
-        p.style.animationDelay    = (Math.random() * 10) + "s";
+        p.style.animationDelay = (Math.random() * 10) + "s";
         container.appendChild(p);
     }
 }
@@ -157,7 +157,7 @@ form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const data = collectFormData();
-    const err  = validateFormData(data);
+    const err = validateFormData(data);
 
     if (err) {
         showError(err);
@@ -169,9 +169,9 @@ form.addEventListener("submit", async (e) => {
 
     try {
         const res = await fetch(`${API_BASE}/predict`, {
-            method:  "POST",
+            method: "POST",
             headers: { "Content-Type": "application/json" },
-            body:    JSON.stringify(data),
+            body: JSON.stringify(data),
         });
 
         if (!res.ok) {
@@ -221,11 +221,11 @@ function showResult(data) {
     hideResults();
 
     const prediction = data.prediction ?? data.prediction_label;
-    const isFraud    = data.prediction === 1 || data.prediction_label === "Fraud";
-    const probFraud  = data.probabilities?.fraud;
-    const probSafe   = data.probabilities?.not_fraud;
+    const isFraud = data.prediction === 1 || data.prediction_label === "Fraud";
+    const probFraud = data.probabilities?.fraud;
+    const probSafe = data.probabilities?.not_fraud;
     const confidence = data.confidence;
-    const confPct    = confidence != null ? (confidence * 100).toFixed(1) : null;
+    const confPct = confidence != null ? (confidence * 100).toFixed(1) : null;
 
     // Determine risk level
     let riskLevel = "safe";
@@ -236,13 +236,13 @@ function showResult(data) {
     resultHeader.className = "result-header " + riskLevel;
     resultIcon.textContent = riskLevel === "fraud" ? "⚠" : riskLevel === "uncertain" ? "❓" : "✓";
     resultTitle.textContent =
-        riskLevel === "fraud"  ? "Fraud Detected"
-      : riskLevel === "uncertain" ? "Uncertain"
-      : "Claim Looks Safe";
+        riskLevel === "fraud" ? "Fraud Detected"
+            : riskLevel === "uncertain" ? "Uncertain"
+                : "Claim Looks Safe";
     resultSubtitle.textContent =
-        riskLevel === "fraud"  ? "This claim has a high probability of being fraudulent."
-      : riskLevel === "uncertain" ? "The model is not confident enough — manual review recommended."
-      : "This claim appears legitimate.";
+        riskLevel === "fraud" ? "This claim has a high probability of being fraudulent."
+            : riskLevel === "uncertain" ? "The model is not confident enough — manual review recommended."
+                : "This claim appears legitimate.";
 
     // Confidence bar
     confidenceBar.className = "confidence-bar " + riskLevel;
@@ -251,10 +251,10 @@ function showResult(data) {
     confidenceValue.textContent = barPct + "%";
 
     // Details
-    detailModel.textContent      = data.model || "ML Model";
-    detailFraudProb.textContent  = probFraud != null ? (probFraud * 100).toFixed(2) + "%" : "N/A";
-    detailNotFraud.textContent   = probSafe  != null ? (probSafe  * 100).toFixed(2) + "%" : "N/A";
-    detailTime.textContent       = data.processing_time_ms != null ? data.processing_time_ms.toFixed(1) + " ms" : "N/A";
+    detailModel.textContent = data.model || "ML Model";
+    detailFraudProb.textContent = probFraud != null ? (probFraud * 100).toFixed(2) + "%" : "N/A";
+    detailNotFraud.textContent = probSafe != null ? (probSafe * 100).toFixed(2) + "%" : "N/A";
+    detailTime.textContent = data.processing_time_ms != null ? data.processing_time_ms.toFixed(1) + " ms" : "N/A";
 
     resultCard.classList.add("visible");
     resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
